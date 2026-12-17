@@ -78,17 +78,14 @@ NET INCOME                     1,244,934.84      21.7
 
 Full outputs for every report are in [results/](results/).
 
-## Running on other databases
+## BigQuery version
 
-The queries are written for DuckDB but use mostly standard SQL. To run them on BigQuery, change these functions:
+Every report is also written in BigQuery's GoogleSQL dialect in [bigquery/](bigquery/), with scripts to load the data and run the reports. Results match the DuckDB version row for row. See [bigquery/README.md](bigquery/README.md) for setup and a table of the syntax differences.
 
-| DuckDB | BigQuery |
-|--------|----------|
-| `date_diff('day', a, b)` | `DATE_DIFF(b, a, DAY)` |
-| `date_trunc('month', d)` | `DATE_TRUNC(d, MONTH)` |
-| `strftime(d, '%Y-%m')` | `FORMAT_DATE('%Y-%m', d)` |
-| `year(d)` | `EXTRACT(YEAR FROM d)` |
-| `GROUP BY ALL` | list the columns |
+```bash
+bash bigquery/load_data.sh      # load the CSVs into a sql_for_finance dataset
+bash bigquery/run_reports.sh    # run every report
+```
 
 ## Repo layout
 
@@ -108,6 +105,11 @@ sql-for-finance/
 │   ├── 06_income_statement.sql
 │   └── checks/
 │       └── subledger_tieout.sql
+├── bigquery/
+│   ├── queries/                # same reports in BigQuery SQL
+│   ├── load_data.sh
+│   ├── run_reports.sh
+│   └── README.md
 ├── results/                    # report outputs as CSV
 ├── run_reports.py
 └── requirements.txt
