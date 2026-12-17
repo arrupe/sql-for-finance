@@ -57,28 +57,41 @@ tb AS (
         END                                                     AS abnormal_balance
     FROM balances
     WHERE COALESCE(net_balance, 0) <> 0
+),
+
+report AS (
+    SELECT
+        sort_group,
+        CAST(account_number AS VARCHAR) AS account_number,
+        account_name,
+        account_type,
+        debit_balance,
+        credit_balance,
+        abnormal_balance,
+        CAST(NULL AS DECIMAL(18, 2))    AS out_of_balance
+    FROM tb
+
+    UNION ALL
+
+    SELECT
+        2,
+        '',
+        'TOTAL',
+        '',
+        SUM(debit_balance),
+        SUM(credit_balance),
+        '',
+        SUM(debit_balance) - SUM(credit_balance)
+    FROM tb
 )
 
 SELECT
-    CAST(account_number AS VARCHAR) AS account_number,
+    account_number,
     account_name,
     account_type,
     debit_balance,
     credit_balance,
     abnormal_balance,
-    NULL                            AS out_of_balance
-FROM tb
-
-UNION ALL
-
-SELECT
-    '',
-    'TOTAL',
-    '',
-    SUM(debit_balance),
-    SUM(credit_balance),
-    '',
-    SUM(debit_balance) - SUM(credit_balance)
-FROM tb
-
-ORDER BY account_name = 'TOTAL', account_number;
+    out_of_balance
+FROM report
+ORDER BY sort_group, account_number;
