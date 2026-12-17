@@ -1,5 +1,5 @@
-finance.duckdb
-finance.duckdb.wal
+*.duckdb
+*.duckdb.wal
 __pycache__/
 .venv/
 .DS_Store

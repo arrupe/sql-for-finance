@@ -1,0 +1,9 @@
+vendor,open_bills,current_amt,days_1_30,days_31_60,days_61_90,days_over_90,total_open,due_next_7_days,avg_days_late
+Summit Staffing Partners,1,170532.67,0.00,0.00,0.00,0.00,170532.67,0.00,
+Atlas Field Services,4,65863.27,0.00,38031.42,28975.72,0.00,132870.41,33292.24,46.0
+ProCrew Labor Co,1,113688.45,0.00,0.00,0.00,0.00,113688.45,0.00,
+Clearview Legal Group,2,0.00,9561.87,9060.96,0.00,0.00,18622.83,0.00,34.0
+Spark Digital Marketing,1,6711.44,0.00,0.00,0.00,0.00,6711.44,6711.44,
+CloudLedger Software,1,6120.00,0.00,0.00,0.00,0.00,6120.00,6120.00,
+Teamflow Apps,1,1631.89,0.00,0.00,0.00,0.00,1631.89,0.00,
+TOTAL,11,364547.72,9561.87,47092.38,28975.72,0.00,450177.69,46123.68,40.0
