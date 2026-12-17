@@ -1,0 +1,17 @@
+account_number,account_name,account_type,normal_balance,statement,fs_line,fs_sort
+1000,Cash - Operating,Asset,Debit,Balance Sheet,Current Assets,10
+1100,Accounts Receivable,Asset,Debit,Balance Sheet,Current Assets,10
+2000,Accounts Payable,Liability,Credit,Balance Sheet,Current Liabilities,20
+3000,Common Stock,Equity,Credit,Balance Sheet,Equity,30
+3100,Retained Earnings,Equity,Credit,Balance Sheet,Equity,30
+4000,Service Revenue,Revenue,Credit,Income Statement,Revenue,100
+4100,Administrative Fee Revenue,Revenue,Credit,Income Statement,Revenue,100
+5000,Contract Labor,Expense,Debit,Income Statement,Cost of Revenue,200
+5100,Subcontractor Costs,Expense,Debit,Income Statement,Cost of Revenue,200
+6000,Salaries and Wages,Expense,Debit,Income Statement,Operating Expenses,400
+6100,Rent,Expense,Debit,Income Statement,Operating Expenses,400
+6200,Software and Subscriptions,Expense,Debit,Income Statement,Operating Expenses,400
+6300,Professional Fees,Expense,Debit,Income Statement,Operating Expenses,400
+6400,Marketing,Expense,Debit,Income Statement,Operating Expenses,400
+7000,Interest Income,Revenue,Credit,Income Statement,Other Income (Expense),600
+7100,Bank Fees,Expense,Debit,Income Statement,Other Income (Expense),600
